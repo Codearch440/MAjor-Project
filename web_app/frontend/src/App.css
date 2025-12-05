@@ -1,74 +1,496 @@
-/* App.css - Modern UI */
-body {
+/* App.css - Monochrome Minimalist Design with Enhanced Animations & Softened Greys */
+
+* {
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  /* Cool Tech Background Image */
-  background: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed; 
-  background-size: cover;
-  color: #333;
-}
-
-/* Overlay to make text readable */
-body::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.6); /* Dark overlay */
-  z-index: -1;
-}
-
-.container {
-  width: 90%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-/* Glassmorphism Card Style */
-.glass-card {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
-  border-radius: 15px;
-  padding: 30px;
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-  margin-bottom: 20px;
-}
-
-/* Center the login/register forms */
-.auth-container {
-  max-width: 400px;
-  margin: 80px auto;
-}
-
-/* Form Inputs */
-input, select {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 0;
   box-sizing: border-box;
 }
 
-/* Buttons */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Helvetica Neue', sans-serif;
+  /* Keep the solid color as a fallback and base layer */
+  background-color: #f0f2f5;
+  /* Changed from #000 to soft black */
+  color: #1a1a1a;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* IMPORTANT: Ensure body is relative so the pseudo-element positions correctly */
+  position: relative;
+  min-height: 100vh;
+}
+
+/* --- NEW SECTION: Transparent Supply Chain Background Image --- */
+body::before {
+  content: "";
+  position: fixed; /* Keeps the image still while scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* Places the image behind all content */
+
+  /* REPLACE THE URL BELOW WITH YOUR DESIRED IMAGE */
+  /* Example image: Warehouse logistics / Supply Chain Network */
+  background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+  
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  /* CRITICAL SETTINGS FOR TRANSPARENCY AND MONOCHROME THEME */
+  opacity: 0.2; /* Very subtle transparency. Adjust between 0.05 and 0.2. */
+  filter: grayscale(100%) contrast(1.1); /* Forces the image to be black & white */
+  pointer-events: none; /* Ensures clicks pass through to the content underneath */
+}
+/* ----------------------------------------------------------- */
+
+
+/* Container with fade-in animation */
+.container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Glass Card - Enhanced with hover and entrance animations */
+.glass-card {
+  /* Changed from #fff to slightly off-white */
+  background: #ffffff; 
+  /* Darkened border from #e5e5e5 to #d1d5db for more grey definition */
+  border: 1px solid #d1d5db; 
+  border-radius: 2px;
+  padding: 32px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); /* Slightly stronger shadow */
+  margin-bottom: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideUp 0.5s ease-out;
+  position: relative;
+  overflow: hidden;
+  /* Added subtle backdrop filter to enhance the "glass" separation from the background image */
+  backdrop-filter: blur(5px);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  /* Gradient uses charcoal instead of pure black */
+  background: linear-gradient(90deg, transparent, #2c2c2c, transparent); 
+  transition: left 0.5s ease;
+}
+
+.glass-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+  /* Border darkens to charcoal, not pure black */
+  border-color: #4a4a4a; 
+}
+
+.glass-card:hover::before {
+  left: 100%;
+}
+
+/* Auth Container */
+.auth-container {
+  max-width: 420px;
+  margin: 60px auto;
+  padding: 40px;
+  animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Form Inputs - Enhanced interactions */
+input, select, textarea {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 6px 0;
+  /* Darker border #ccc instead of #ddd */
+  border: 1px solid #ccc; 
+  border-radius: 4px;
+  font-size: 15px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Input background is now very light grey instead of pure white */
+  background: #fcfcfc; 
+  color: #1a1a1a;
+  font-family: inherit;
+  position: relative;
+}
+
+input:hover, select:hover, textarea:hover {
+  border-color: #888;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #2c2c2c;
+  box-shadow: 0 0 0 3px rgba(44, 44, 44, 0.1); /* Grey tint shadow */
+  transform: translateY(-1px);
+  background: #fff;
+}
+
+input:disabled, select:disabled {
+  background: #e5e5e5; /* Darker grey for disabled */
+  cursor: not-allowed;
+  color: #888;
+}
+
+/* Animated placeholder effect */
+input::placeholder, textarea::placeholder {
+  transition: all 0.3s ease;
+  opacity: 0.7; /* Increased opacity for greyer look */
+  color: #666; /* Defined grey color */
+}
+
+input:focus::placeholder, textarea:focus::placeholder {
+  opacity: 0.4;
+  transform: translateX(5px);
+}
+
+/* Buttons - Enhanced with multiple effects */
 .btn {
   width: 100%;
-  padding: 12px;
-  background: linear-gradient(45deg, #2196F3, #21CBF3);
-  color: white;
-  border: none;
-  border-radius: 5px;
-  font-weight: bold;
+  padding: 14px 24px;
+  /* Changed from #000 to Charcoal */
+  background: #2c2c2c; 
+  color: #f5f5f5;
+  border: 1px solid #2c2c2c;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 15px;
   cursor: pointer;
-  transition: transform 0.2s;
-}
-.btn:hover {
-  transform: scale(1.02);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.3px;
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
 }
 
-.btn-red { background: linear-gradient(45deg, #FF512F, #DD2476); }
-.btn-green { background: linear-gradient(45deg, #11998e, #38ef7d); }
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
 
-h2, h3 { color: #333; }
-a { color: #2196F3; text-decoration: none; }
-a:hover { text-decoration: underline; }
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn:hover:not(:disabled) {
+  /* Darker Charcoal */
+  background: #111; 
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.6; /* Slightly higher opacity */
+  background: #555; /* Grey background for disabled */
+  border-color: #555;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Button Variants */
+.btn-red {
+  background: #f5f5f5; /* Light grey instead of white */
+  color: #1a1a1a;
+  border: 1px solid #2c2c2c;
+}
+
+.btn-red:hover:not(:disabled) {
+  background: #e0e0e0; /* Darker grey on hover */
+}
+
+.btn-green {
+  background: #2c2c2c;
+  color: #fff;
+  border: 1px solid #2c2c2c;
+}
+
+/* Typography with subtle entrance */
+h1, h2, h3, h4, h5, h6 {
+  color: #111; /* Soft black */
+  font-weight: 600;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+  animation: fadeInDown 0.6s ease-out;
+}
+
+h2 { font-size: 28px; }
+h3 { font-size: 20px; }
+h4 { font-size: 18px; }
+
+p {
+  margin-bottom: 12px;
+  color: #444; /* Dark grey instead of #333 */
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Links with animated underline */
+a {
+  color: #2c2c2c;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+  position: relative;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: -1px;
+  left: 0;
+  background-color: #2c2c2c;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+a:hover {
+  transform: translateX(2px);
+  color: #000;
+}
+
+/* Navigation Bar with slide-in */
+nav.glass-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #2c2c2c; /* Charcoal border */
+  background: #fff;
+  animation: slideDown 0.5s ease-out;
+}
+
+nav h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.3px;
+  animation: none;
+}
+
+/* Tables & Lists with stagger animation */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  animation: fadeIn 0.8s ease-out;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  /* Darker border for table rows */
+  border-bottom: 1px solid #d1d5db; 
+  transition: background-color 0.2s ease;
+  color: #333;
+}
+
+tr:hover td {
+  background-color: #f3f4f6; /* Visibly grey hover state */
+}
+
+th {
+  font-weight: 600;
+  color: #111;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background-color: #f9fafb; /* Slight grey bg for headers */
+}
+
+/* Status Badges with pulse effect */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid #2c2c2c;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  animation: fadeIn 0.5s ease-out;
+  transition: all 0.3s ease;
+}
+
+.badge:hover {
+  transform: scale(1.05);
+}
+
+.badge-fraud {
+  background: #2c2c2c; /* Charcoal */
+  color: #fff;
+  border-color: #2c2c2c;
+  animation: pulse 2s infinite;
+}
+
+.badge-success {
+  background: #f5f5f5; /* Light grey */
+  color: #1a1a1a;
+  border-color: #2c2c2c;
+}
+
+/* Loading Spinner */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-top-color: #444; /* Dark grey spinner */
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+/* Scrollbar with smooth appearance */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e5e5e5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #999; /* Darker grey thumb */
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.02); }
+}
+
+/* Interactive card hover effects */
+.glass-card [class*="Card"],
+.glass-card [class*="card"] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.glass-card [class*="Card"]:hover,
+.glass-card [class*="card"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Form focus ring animation */
+@keyframes focusRing {
+  0% { box-shadow: 0 0 0 0 rgba(44, 44, 44, 0.2); }
+  100% { box-shadow: 0 0 0 3px rgba(44, 44, 44, 0.1); }
+}
+
+input:focus, select:focus, textarea:focus {
+  animation: focusRing 0.3s ease-out;
+}
+
+/* Stagger animation for lists */
+.glass-card > *:nth-child(1) { animation-delay: 0.05s; }
+.glass-card > *:nth-child(2) { animation-delay: 0.1s; }
+.glass-card > *:nth-child(3) { animation-delay: 0.15s; }
+.glass-card > *:nth-child(4) { animation-delay: 0.2s; }
+.glass-card > *:nth-child(5) { animation-delay: 0.25s; }
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+.mb-3 { margin-bottom: 24px; }
+
+/* Responsive with smooth transitions */
+@media (max-width: 768px) {
+  .container {
+    width: 95%;
+    padding: 12px;
+  }
+  
+  .glass-card {
+    padding: 20px;
+  }
+  
+  .auth-container {
+    padding: 24px;
+    margin: 20px auto;
+  }
+  
+  nav.glass-card {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}
+
+/* Print styles */
+@media print {
+  .btn, nav, a {
+    animation: none !important;
+  }
+  /* Ensure background images don't print */
+  body::before {
+      display: none;
+  }
+}
